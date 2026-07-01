@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eef7ff">
+  <meta name="description" content="Live weather dashboard powered by Open-Meteo">
+  <title>Skylight Weather Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#"><span class="logo">☁</span> skylight</a>
+      <div class="units" aria-label="Temperature unit">
+        <button class="unit active" data-unit="celsius" type="button">°C</button>
+        <button class="unit" data-unit="fahrenheit" type="button">°F</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">● LIVE CONDITIONS, ANYWHERE</p>
+        <h1>Weather at a glance.</h1>
+        <p>Search any city for current conditions and the week ahead.</p>
+        <form id="searchForm" class="search" role="search">
+          <span aria-hidden="true">⌕</span>
+          <label class="sr-only" for="cityInput">Search for a city</label>
+          <input id="cityInput" type="search" placeholder="Search city or postcode…" autocomplete="off" required>
+          <button type="submit">Search →</button>
+          <div id="suggestions" class="suggestions" role="listbox" hidden></div>
+        </form>
+        <div class="quick"><span>Try</span><button data-city="Chennai">Chennai</button><button data-city="London">London</button><button data-city="Tokyo">Tokyo</button><button data-city="New York">New York</button></div>
+      </section>
+
+      <section id="errorBox" class="error" role="alert" hidden>
+        <div><strong id="errorTitle">Unable to load weather</strong><span id="errorText"></span></div>
+        <button id="retryButton" type="button">Try again</button>
+      </section>
+
+      <div id="dashboard" aria-live="polite">
+        <section class="current-layout">
+          <article class="panel current-card">
+            <div class="card-head">
+              <div><div class="place"><h2 id="cityName">Chennai</h2><span id="countryCode">IN</span></div><p id="localTime">Loading current conditions…</p></div>
+              <span class="live"><i></i> Live</span>
+            </div>
+            <div class="weather-main">
+              <div id="weatherIcon" class="big-icon">☀️</div>
+              <div><div class="temperature"><span id="temperature">--</span><sup id="tempUnit">°C</sup></div><h3 id="condition">Loading…</h3><p>Feels like <b id="feelsLike">--°</b></p></div>
+            </div>
+            <div class="range"><span>High <b id="highTemp">--°</b></span><i></i><span>Low <b id="lowTemp">--°</b></span></div>
+          </article>
+
+          <section class="metrics" aria-label="Current weather metrics">
+            <article class="panel metric"><span class="metric-icon blue">♒</span><div><p>Humidity</p><strong><span id="humidity">--</span><small>%</small></strong><em id="humidityLabel">Relative humidity</em></div></article>
+            <article class="panel metric"><span class="metric-icon purple">≋</span><div><p>Wind</p><strong><span id="wind">--</span><small id="windUnit">km/h</small></strong><em id="windDirection">Direction --</em></div></article>
+            <article class="panel metric"><span class="metric-icon orange">⌁</span><div><p>Pressure</p><strong><span id="pressure">--</span><small>hPa</small></strong><em id="pressureLabel">Sea level</em></div></article>
+            <article class="panel metric"><span class="metric-icon green">◉</span><div><p>Visibility</p><strong><span id="visibility">--</span><small>km</small></strong><em id="visibilityLabel">Current distance</em></div></article>
+          </section>
+        </section>
+
+        <section class="panel section-card">
+          <div class="section-head"><div><span>TODAY</span><h2>Hour by hour</h2></div><p id="updated">Updated just now</p></div>
+          <div id="hourly" class="hourly"></div>
+        </section>
+
+        <section class="bottom-layout">
+          <article class="panel section-card">
+            <div class="section-head"><div><span>OUTLOOK</span><h2>5-day forecast</h2></div></div>
+            <div id="forecast" class="forecast"></div>
+          </article>
+          <aside class="panel section-card sun-card">
+            <div class="section-head"><div><span>DAYLIGHT</span><h2>Sunrise & sunset</h2></div></div>
+            <div class="sun-arc"><i></i></div>
+            <div class="sun-times"><div><span>Sunrise</span><b id="sunrise">--:--</b></div><div><span>Sunset</span><b id="sunset">--:--</b></div></div>
+            <p id="daylight">-- hours of daylight</p>
+          </aside>
+        </section>
+      </div>
+    </main>
+    <footer>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · No API key required</footer>
+  </div>
+</body>
+</html>
